@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Katu — Login</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg">
+  <main class="centered">
+    <div class="card login-card">
+      <div class="brand">
+        <div class="logo">Katu</div>
+        <div class="tag">Agendamentos & Gestão</div>
+      </div>
+
+      <h2>Entrar na conta</h2>
+      <form id="loginForm" class="form">
+        <label>
+          Email
+          <input id="email" type="email" required value="thyerrefilho@gmail.com" />
+        </label>
+        <label>
+          Senha
+          <input id="password" type="password" required value="2009@Benha" />
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Entrar</button>
+        </div>
+        <div id="loginMessage" class="muted"></div>
+      </form>
+
+      <footer class="muted small">Versão demo — projeto em desenvolvimento</footer>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // login handler (index page)
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const msg = document.getElementById('loginMessage'); msg.textContent = 'Entrando...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const j = await res.json();
+        if (!res.ok) {
+          msg.textContent = j?.error || JSON.stringify(j);
+          msg.classList.add('error');
+          return;
+        }
+        // store token, go to app
+        localStorage.setItem('katu_token', j.accessToken);
+        window.location.href = '/app.html';
+      } catch (err) {
+        msg.textContent = 'Erro de conexão';
+        msg.classList.add('error');
+      }
+    });
+
+    // if already logged, redirect
+    if (localStorage.getItem('katu_token')) {
+      window.location.href = '/app.html';
+    }
+  </script>
+</body>
+</html>
