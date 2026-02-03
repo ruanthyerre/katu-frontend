@@ -48,7 +48,9 @@
           <div class="card">
             <h3>Lista</h3>
             <div id="patientsList" class="list"></div>
-            <button id="reloadPatients" class="btn small">Atualizar</button>
+            <div style="margin-top:8px;">
+              <button id="reloadPatients" class="btn small">Atualizar</button>
+            </div>
           </div>
         </div>
       </section>
@@ -70,7 +72,9 @@
           <div class="card">
             <h3>Lista</h3>
             <div id="professionalsList" class="list"></div>
-            <button id="reloadProfessionals" class="btn small">Atualizar</button>
+            <div style="margin-top:8px;">
+              <button id="reloadProfessionals" class="btn small">Atualizar</button>
+            </div>
           </div>
         </div>
       </section>
@@ -80,13 +84,18 @@
         <div class="grid">
           <div class="card">
             <h3>Criar agendamento</h3>
-            <label>Professional
-              <select id="apptProfessional" aria-label="Professional select"><option value="">(carregando...)</option></select>
+
+            <label>Professional (buscar)
+              <input id="apptProfessionalInput" type="text" placeholder="Digite para buscar profissionais..." autocomplete="off" />
+              <div id="apptProfessionalSuggestions" class="suggestions"></div>
             </label>
-            <label>Patient
-              <select id="apptPatient" aria-label="Patient select"><option value="">(carregando...)</option></select>
+
+            <label>Patient (buscar / Auto-link)
+              <input id="apptPatientInput" type="text" placeholder="Digite para buscar pacientes ou deixe vazio para Auto-link" autocomplete="off" />
+              <div id="apptPatientSuggestions" class="suggestions"></div>
             </label>
-            <div class="muted small">Escolha "Auto-link (meu paciente)" para vincular o paciente do seu usuário</div>
+            <div class="muted small">Deixe vazio para Auto-link (meu paciente)</div>
+
             <label>Start (local)
               <input id="apptStart" type="datetime-local" />
             </label>
@@ -100,7 +109,8 @@
           <div class="card">
             <h3>Listar por profissional/data</h3>
             <label>Professional
-              <select id="listApptProfessional"><option value="">(todos)</option></select>
+              <input id="listApptProfessionalInput" type="text" placeholder="Buscar profissional para listar" autocomplete="off" />
+              <div id="listApptProfessionalSuggestions" class="suggestions"></div>
             </label>
             <label>Data (YYYY-MM-DD)
               <input id="listApptDate" type="text" placeholder="2026-03-02" />
@@ -116,3 +126,4 @@
   <script src="/js/app.js"></script>
 </body>
 </html>
+
